@@ -21,5 +21,6 @@
   in {
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
     packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
+    nixosModules.gitlab = import ./modules {gitlabPackages = self.packages;};
   };
 }
