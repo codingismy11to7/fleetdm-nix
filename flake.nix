@@ -8,6 +8,7 @@
   outputs = {
     self,
     nixpkgs,
+    ...
   }: let
     systems = [
       "aarch64-linux"

@@ -2,7 +2,12 @@
 
 ## Usage
 
-1. Add flake as input:
+1. Download the [fleet package](https://gitlab.com/gitlab-com/gl-security/corp/tooling/fleet-builds/-/releases) to store:
+   ```shell
+   nix-store --add-fixed sha256 "fleet-osquery_<version>_<arch>.deb"
+   ```
+
+2. Add flake as input:
    ```nix
    gitlab-team-nix = {
        url = "gitlab:proglottis/gitlab-team-nix";
@@ -10,14 +15,14 @@
    };
    ```
 
-2. Import module:
+3. Import module:
    ```nix
    imports = [
      inputs.gitlab-team-nix.nixosModules.gitlab
    ];
    ```
 
-3. Enable services:
+4. Enable services:
    ```nix
    services.fleet.enable = true;
    ```
