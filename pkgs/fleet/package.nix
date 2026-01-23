@@ -3,11 +3,12 @@
   requireFile,
   dpkg,
   makeWrapper,
+  autoPatchelfHook,
 }: let
   inherit (stdenv.hostPlatform) system;
   throwSystem = throw "Unsupported system for fleet: ${system}";
 
-  version = "1.41.0";
+  version = "1.50.2";
 
   platform =
     {
@@ -21,8 +22,8 @@
 
   hash =
     {
-      # get hash with `nix hash file ~/downloads/fleet-osquery_1.41.0_arm64.deb`
-      x86_64-linux = "sha256-zWZ4b7JRLk8jPPJRsQt0hq9OqiPe1cdC6ctp5Zd6ryo=";
+      # get hash with `nix hash file ~/downloads/fleet-osquery_<version>_<arch>.deb`
+      x86_64-linux = "sha256-CoAgDwR9Xi3WTMHDTpHPM5Gpt+He7o2UIyZPIRUn7/w=";
       aarch64-linux = "sha256-e+xDmkb0nG8AodQPTDhn/ao+L5NMbJApGTCOm3lrfnk=";
     }.${
       system
@@ -35,6 +36,11 @@ in
     nativeBuildInputs = [
       dpkg
       makeWrapper
+      autoPatchelfHook
+    ];
+
+    buildInputs = [
+      stdenv.cc.cc.lib
     ];
 
     src = requireFile rec {

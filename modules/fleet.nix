@@ -32,8 +32,11 @@ in {
             "${cfg.package}/opt/orbit/osquery.flags" \
             "${cfg.package}/opt/orbit/tuf-metadata.json" \
             /opt/orbit
+          rm -rf /opt/orbit/bin
+          ln -sfT "${cfg.package}/opt/orbit/bin" /opt/orbit/bin
         '';
 
+        Environment = "ORBIT_DISABLE_UPDATES=true";
         TimeoutStartSec = 0;
         EnvironmentFile = "/etc/default/orbit";
         Restart = "always";
