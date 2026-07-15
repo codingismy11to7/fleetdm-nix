@@ -8,7 +8,7 @@
   inherit (stdenv.hostPlatform) system;
   throwSystem = throw "Unsupported system for fleet: ${system}";
 
-  version = "1.50.2";
+  version = "1.57.0";
 
   platform =
     {
@@ -23,7 +23,7 @@
   hash =
     {
       # get hash with `nix hash file ~/downloads/fleet-osquery_<version>_<arch>.deb`
-      x86_64-linux = "sha256-CoAgDwR9Xi3WTMHDTpHPM5Gpt+He7o2UIyZPIRUn7/w=";
+      x86_64-linux = "sha256-Z2CHT3z438Xc/EGxy9pT2Bj8Fe0XnpgwYYXZqmMHUwc=";
       aarch64-linux = "sha256-e+xDmkb0nG8AodQPTDhn/ao+L5NMbJApGTCOm3lrfnk=";
     }.${
       system
