@@ -8,7 +8,7 @@
   inherit (stdenv.hostPlatform) system;
   throwSystem = throw "Unsupported system for fleet: ${system}";
 
-  version = "1.57.0";
+  version = "1.64.0";
 
   platform =
     {
@@ -23,7 +23,7 @@
   hash =
     {
       # get hash with `nix hash file ~/downloads/fleet-osquery_<version>_<arch>.deb`
-      x86_64-linux = "sha256-Z2CHT3z438Xc/EGxy9pT2Bj8Fe0XnpgwYYXZqmMHUwc=";
+      x86_64-linux = "sha256-N+6w02v363GDTZjMg+o+DZWGSVWOfanLqvADbFHhq6A=";
       aarch64-linux = "sha256-e+xDmkb0nG8AodQPTDhn/ao+L5NMbJApGTCOm3lrfnk=";
     }.${
       system
@@ -55,6 +55,9 @@ in
 
       mkdir -p $out
       cp -r ./* $out
+
+      # osquery.flags was dropped from the deb in 1.64; the module still copies it
+      touch $out/opt/orbit/osquery.flags
 
       makeWrapper "$out/opt/orbit/bin/orbit/${platformDir}/stable/orbit" "$out/bin/orbit"
       makeWrapper "$out/opt/orbit/bin/osqueryd/${platformDir}/stable/osqueryd" "$out/bin/osqueryd"
